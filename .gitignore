@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+results/
+# real key files: copy the .example next to each and fill it in
+router-awg/tpl.conf
+router-awg/kawg.conf
+router-awg/kawg-uci.sh

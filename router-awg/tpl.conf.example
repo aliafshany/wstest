@@ -1,0 +1,28 @@
+[Interface]
+PrivateKey = <YOUR_PRIVATE_KEY>
+Address = 100.64.0.2/32
+DNS = 10.255.255.2
+MTU = 1280
+Jc = 3
+Jmin = 50
+Jmax = 1000
+S1 = 29
+S2 = 87
+H1 = 97329410
+H2 = 907372093
+H3 = 1342305062
+H4 = 1802786097
+I1 = <b 0xc1000000010840454e926c00adf500>
+I2 = <b 0xc2000000010840454e926c00adf500>
+I3 = <b 0xc3000000010840454e926c00adf500>
+I4 = <b 0x4340454e926c00adf5>
+I5 = <b 0x4340454e926c00adf5>
+
+[Peer]
+PublicKey = <SERVER_PUBLIC_KEY>
+PresharedKey = <YOUR_PRESHARED_KEY>
+Endpoint = 161.129.60.68:@PORT@
+PersistentKeepalive = 25
+
+[Socks5]
+BindAddress = 127.0.0.1:@SOCKS@

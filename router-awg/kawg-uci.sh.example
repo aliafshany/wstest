@@ -1,0 +1,26 @@
+# generated from kawg.conf: interface awg0 (kernel AmneziaWG, preset H without I1-I5)
+uci -q delete network.awg0 || true
+for s in $(uci show network | sed -n 's/^network\.\([^.=]*\)=amneziawg_awg0$/\1/p'); do uci delete network.$s; done
+uci set network.awg0=interface
+uci set network.awg0.proto='amneziawg'
+uci set network.awg0.private_key='<YOUR_PRIVATE_KEY>'
+uci add_list network.awg0.addresses='100.64.0.2/32'
+uci set network.awg0.mtu='1280'
+uci set network.awg0.awg_jc='3'
+uci set network.awg0.awg_jmin='50'
+uci set network.awg0.awg_jmax='1000'
+uci set network.awg0.awg_s1='29'
+uci set network.awg0.awg_s2='87'
+uci set network.awg0.awg_h1='97329410'
+uci set network.awg0.awg_h2='907372093'
+uci set network.awg0.awg_h3='1342305062'
+uci set network.awg0.awg_h4='1802786097'
+P=$(uci add network amneziawg_awg0)
+uci set network.$P.description='Windscribe AMS'
+uci set network.$P.public_key='<SERVER_PUBLIC_KEY>'
+uci set network.$P.preshared_key='<YOUR_PRESHARED_KEY>'
+uci set network.$P.endpoint_host='161.129.60.68'
+uci set network.$P.endpoint_port='80'
+uci set network.$P.persistent_keepalive='25'
+uci add_list network.$P.allowed_ips='0.0.0.0/0'
+uci set network.$P.route_allowed_ips='0'
